@@ -145,7 +145,9 @@ def menu(awalan, aktif, folder=None):
     elif folder in PADANAN:
         butir += f'<li class="menu-bahasa"><a href="{awalan}{PADANAN[folder]}" lang="en" hreflang="en">English</a></li>'
     beranda = f"{awalan}{EN}" if en else (awalan or "./")
-    return (f'<nav class="nav">\n    <div class="wadah">\n      <a class="merek" href="{beranda}" aria-label="{NAMA}, {"home" if en else "beranda"}">{TANDA_MEREK}'
+    keluarga = "geofem" if (folder or "").endswith("geofem3d/") or aktif == "geofem3d" else "geosr"
+    # menu bersama semua web Defsa (sumber: repo defsa-pusat, keluarga/menu-defsa.js)
+    return (f'<menu-defsa aktif="{keluarga}"></menu-defsa><script src="{awalan}assets/menu-defsa.js" defer></script>\n  <nav class="nav">\n    <div class="wadah">\n      <a class="merek" href="{beranda}" aria-label="{NAMA}, {"home" if en else "beranda"}">{TANDA_MEREK}'
             f'<span>{NAMA}<span class="merek-lengkap">{KEPANJANGAN}</span></span></a>\n'
             f'      {tombol_tema(en)}\n'
             '      <button class="nav-tombol" type="button" aria-expanded="false" aria-controls="menu-utama">'
@@ -288,8 +290,8 @@ def kepala(judul, ringkasan, awalan, url, tambahan="", bahasa="id"):
   <meta property="og:image" content="{SITUS}assets/pratinjau.png">
   <meta property="og:locale" content="{"en_US" if bahasa == "en" else "id_ID"}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f1f2ec" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#10181a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf6ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1526" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="{awalan}assets/gaya.css">
   <script src="{awalan}assets/tema.js"></script>
   <link rel="icon" href="{awalan}assets/ikon.svg" type="image/svg+xml">
@@ -1010,7 +1012,7 @@ def halaman_cari():
 
 # ---------------------------------------------------------------- mode offline
 
-INTI = ["assets/gaya.css", "assets/tema.js", "assets/umum.js", "assets/daftar-sw.js", "assets/gerak.js", "assets/ikon.svg", "manifest.webmanifest",
+INTI = ["assets/gaya.css", "assets/tema.js", "assets/umum.js", "assets/menu-defsa.js", "assets/daftar-sw.js", "assets/gerak.js", "assets/ikon.svg", "manifest.webmanifest",
         "assets/katex/katex.min.css", "assets/katex/katex.min.js",
         "assets/font/plus-jakarta-sans-latin-400-normal.woff2", "assets/font/plus-jakarta-sans-latin-600-normal.woff2",
         "assets/font/plus-jakarta-sans-latin-700-normal.woff2", "assets/font/plus-jakarta-sans-latin-800-normal.woff2",

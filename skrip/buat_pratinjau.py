@@ -39,15 +39,15 @@ def halaman(n_praktikum, n_kalkulator, n_soal, host):
 @font-face {{ font-family: Archivo; src: url("{font}/archivo-latin-wdth-normal.woff2"); font-weight: 100 900; font-stretch: 62% 125%; }}
 @font-face {{ font-family: Jakarta; src: url("{font}/plus-jakarta-sans-latin-600-normal.woff2"); font-weight: 600; }}
 @font-face {{ font-family: Jakarta; src: url("{font}/plus-jakarta-sans-latin-700-normal.woff2"); font-weight: 700; }}
-:root {{ --latar: #f1f2ec; --teks: #1c2427; --teks-2: #515a5b; --aksen: #1d6a63; --laterit: #a3401f;
+:root {{ --latar: #faf6ec; --teks: #16233d; --teks-2: #505b74; --aksen: #1d4e96; --laterit: #a3401f;
         --l1: #c8b693; --l2: #8fa89b; --l3: #b5532e; --l4: #d6b25f; --l5: #6f8189; --l6: #5e4835; }}
 html, body {{ margin: 0; }}
 .kartu {{ position: relative; width: {LEBAR}px; height: {TINGGI}px; overflow: hidden; color: var(--teks);
   background: radial-gradient(55% 80% at 8% 0%, rgba(163, 64, 31, .10), transparent 70%),
-    linear-gradient(rgba(29, 106, 99, .13) 1px, transparent 1px) 0 0 / 100% 40px,
-    linear-gradient(90deg, rgba(29, 106, 99, .13) 1px, transparent 1px) 0 0 / 40px 100%,
-    linear-gradient(rgba(29, 106, 99, .06) 1px, transparent 1px) 0 0 / 100% 8px,
-    linear-gradient(90deg, rgba(29, 106, 99, .06) 1px, transparent 1px) 0 0 / 8px 100%, var(--latar); }}
+    linear-gradient(rgba(29, 78, 150, .13) 1px, transparent 1px) 0 0 / 100% 40px,
+    linear-gradient(90deg, rgba(29, 78, 150, .13) 1px, transparent 1px) 0 0 / 40px 100%,
+    linear-gradient(rgba(29, 78, 150, .06) 1px, transparent 1px) 0 0 / 100% 8px,
+    linear-gradient(90deg, rgba(29, 78, 150, .06) 1px, transparent 1px) 0 0 / 8px 100%, var(--latar); }}
 .teks {{ position: absolute; left: 80px; top: 92px; width: 700px; }}
 .asal {{ display: flex; align-items: center; gap: 14px; font: 600 26px/1 Jakarta, sans-serif; color: var(--teks-2); }}
 .asal svg {{ width: 24px; height: 28px; }}
@@ -55,7 +55,7 @@ h1 {{ margin: 22px 0 18px; font: 800 150px/.92 Archivo, sans-serif; font-stretch
 .lead {{ font: 600 31px/1.35 Jakarta, sans-serif; color: var(--teks-2); }}
 .angka {{ margin-top: 30px; font: 700 27px/1 Jakarta, sans-serif; color: var(--laterit); }}
 .host {{ margin-top: 20px; font: 700 27px/1 Jakarta, sans-serif; color: var(--aksen); }}
-.blok {{ position: absolute; right: 64px; top: 56px; width: 420px; height: 500px; filter: drop-shadow(18px 24px 18px rgba(28, 36, 39, .22)); }}
+.blok {{ position: absolute; right: 64px; top: 56px; width: 420px; height: 500px; filter: drop-shadow(18px 24px 18px rgba(22, 35, 61, .22)); }}
 .pita {{ position: absolute; left: 0; right: 0; bottom: 0; height: 12px;
   background: linear-gradient(90deg, var(--l1) 0 17%, var(--l2) 17% 34%, var(--l3) 34% 51%, var(--l4) 51% 68%, var(--l5) 68% 85%, var(--l6) 85%); }}
 </style></head><body><div class="kartu">

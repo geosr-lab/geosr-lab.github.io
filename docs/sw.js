@@ -8,6 +8,7 @@ const INTI = [
   "./assets/gaya.css",
   "./assets/tema.js",
   "./assets/umum.js",
+  "./assets/menu-defsa.js",
   "./assets/daftar-sw.js",
   "./assets/gerak.js",
   "./assets/ikon.svg",

@@ -488,9 +488,9 @@
     var lb = Math.ceil(g.measureText(teks).width) + 28;
     c.width = lb; c.height = 60;
     g.font = '700 40px "Plus Jakarta Sans", sans-serif';
-    g.fillStyle = 'rgba(251,251,248,.92)'; g.strokeStyle = 'rgba(28,36,39,.35)'; g.lineWidth = 3;
+    g.fillStyle = 'rgba(251,251,248,.92)'; g.strokeStyle = 'rgba(22, 35, 61,.35)'; g.lineWidth = 3;
     g.beginPath(); if (g.roundRect) g.roundRect(2, 2, lb - 4, 56, 10); else g.rect(2, 2, lb - 4, 56); g.fill(); g.stroke();
-    g.fillStyle = '#1c2427'; g.textBaseline = 'middle'; g.fillText(teks, 14, 31);
+    g.fillStyle = '#16233d'; g.textBaseline = 'middle'; g.fillText(teks, 14, 31);
     var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
     var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
     var h = tinggi || 1.6; s.scale.set(h * lb / 60, h, 1); s.renderOrder = 10;
@@ -1014,7 +1014,7 @@
     var kolom = kotak(THREE, 4, 10, 4, beton); kolom.position.set(0, 11, 0); s.add(kolom);
     var panah = panah3d(A, null, 10); panah.position.set(0, 16, 0); s.add(panah);
     // panah gesekan selimut (ke atas) di sisi tiang yang terlihat, dan tahanan ujung
-    var gesek = [], hijau = A.bahan('plastik', [29, 106, 99], { roughness: 0.35, emissive: new THREE.Color(0, 0, 0) });
+    var gesek = [], hijau = A.bahan('plastik', [29, 78, 150], { roughness: 0.35, emissive: new THREE.Color(0, 0, 0) });
     [-6, -12, -18, -24, -30, -36].forEach(function (y, i) {
       [0.4, 1.2].forEach(function (sudut) {
         var c = new THREE.Mesh(new THREE.ConeGeometry(0.8, 2.2, 14), hijau.clone()); c.position.set(Math.cos(sudut) * 3.6, y, Math.sin(sudut) * 3.6); c.castShadow = true; s.add(c); gesek.push({ m: c, i: i });
@@ -1049,7 +1049,7 @@
     var batang = silinder(THREE, 0.8, 0.8, 1, pb, 14); batang.rotation.z = PI / 2; panah.add(batang);
     var ujung = new THREE.Mesh(new THREE.ConeGeometry(2, 3, 20), pb); ujung.rotation.z = -PI / 2; panah.add(ujung);
     panah.userData.bahan = pb;
-    var reaksi = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), A.bahan('kaca', [29, 106, 99], { opacity: 0.32 })); s.add(reaksi);
+    var reaksi = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), A.bahan('kaca', [29, 78, 150], { opacity: 0.32 })); s.add(reaksi);
     var lb = tulisan(A, 'Beban lateral', 1.4); s.add(lb);
     var k = { t: 0, jeda: false };
     function atur() {

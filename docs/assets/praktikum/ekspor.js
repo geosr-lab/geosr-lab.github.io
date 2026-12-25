@@ -19,8 +19,8 @@
 
   // Grafik di layar memakai variabel CSS (ikut mode gelap). Untuk berkas, warna dikunci ke palet terang.
   // Nilai sama dengan token terang di gaya.css (latar dan permukaan dibuat putih untuk berkas).
-  var PALET = { '--aksen': '#1d6a63', '--teks': '#1c2427', '--teks-2': '#515a5b', '--garis': '#d2d6ca', '--permukaan': '#ffffff',
-    '--permukaan-2': '#e8eae1', '--latar': '#ffffff', '--sukses': '#1f7a4d', '--pasir': '#dcbd78', '--lempung': '#9fae9f' };
+  var PALET = { '--aksen': '#1d4e96', '--teks': '#16233d', '--teks-2': '#505b74', '--garis': '#dfd5bd', '--permukaan': '#ffffff',
+    '--permukaan-2': '#f1ead9', '--latar': '#ffffff', '--sukses': '#1f7a4d', '--pasir': '#dcbd78', '--lempung': '#9fae9f' };
 
   function svgMandiri(svg) {
     var vb = svg.viewBox.baseVal, s = new XMLSerializer().serializeToString(svg);
