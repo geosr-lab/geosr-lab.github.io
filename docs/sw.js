@@ -1,8 +1,8 @@
 /* Dibangun oleh skrip/bangun_situs.py; jangan diedit langsung.
- * Versi cache mengikuti versi di CITATION.cff. Aset inti disimpan saat pemasangan; halaman dan
+ * Versi cache = versi di CITATION.cff + sidik isi CSS dan JS. Aset inti disimpan saat pemasangan; halaman dan
  * aset lain disimpan saat pertama dibuka. Halaman: jaringan dulu, cadangan dari cache. Aset: cache dulu.
  */
-const VERSI = "geosr-1.1.0";
+const VERSI = "geosr-1.0.0-71fbcd28";
 const INTI = [
   "./",
   "./assets/gaya.css",

@@ -1019,6 +1019,18 @@ INTI = ["assets/gaya.css", "assets/tema.js", "assets/umum.js", "assets/menu-defs
         "assets/font/archivo-latin-wdth-normal.woff2"]
 
 
+def sidik_aset():
+    """Sidik isi CSS dan JS: cache pengunjung diganti begitu salah satunya berubah."""
+    import hashlib
+    h = hashlib.sha256()
+    dasar = Path(__file__).resolve().parent.parent / "docs/assets"
+    for f in sorted((f for pola in ("*.css", "*.js") for f in dasar.rglob(pola)), key=lambda f: f.relative_to(dasar).as_posix()):
+        rel = f.relative_to(dasar).as_posix()
+        if not rel.startswith(("vendor/", "katex/")):
+            h.update(rel.encode() + f.read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()[:8]
+
+
 def versi_rilis():
     return re.search(r"^version:\s*(\S+)", (AKAR / "CITATION.cff").read_text(encoding="utf-8"), re.M).group(1)
 
@@ -1026,10 +1038,10 @@ def versi_rilis():
 def service_worker():
     inti = ",\n  ".join(json.dumps("./" + x) for x in ["", *INTI])
     return f"""/* Dibangun oleh skrip/bangun_situs.py; jangan diedit langsung.
- * Versi cache mengikuti versi di CITATION.cff. Aset inti disimpan saat pemasangan; halaman dan
+ * Versi cache = versi di CITATION.cff + sidik isi CSS dan JS. Aset inti disimpan saat pemasangan; halaman dan
  * aset lain disimpan saat pertama dibuka. Halaman: jaringan dulu, cadangan dari cache. Aset: cache dulu.
  */
-const VERSI = "geosr-{versi_rilis()}";
+const VERSI = "geosr-{versi_rilis()}-{sidik_aset()}";
 const INTI = [
   {inti}
 ];

@@ -2,7 +2,7 @@
 
 1. Tidak ada halaman yang memuat KaTeX atau huruf dari CDN; semua aset lokal.
 2. Setiap halaman memuat manifest dan pendaftar service worker; versi cache di docs/sw.js sama
-   dengan versi di CITATION.cff; semua aset inti yang disimpan saat pemasangan ada.
+   dengan versi di CITATION.cff ditambah sidik isi CSS dan JS; semua aset inti yang disimpan saat pemasangan ada.
 3. Indeks docs/cari.json memuat setiap alat di registri, setiap alat praktikum, dan setiap catatan,
    dan setiap URL-nya menunjuk ke berkas yang ada.
 4. Setiap halaman alat di registri menampilkan lencana status sumber.
@@ -46,7 +46,7 @@ def main():
 
     versi = re.search(r"^version:\s*(\S+)", (AKAR / "CITATION.cff").read_text(encoding="utf-8"), re.M).group(1)
     sw = (DOCS / "sw.js").read_text(encoding="utf-8")
-    if f'const VERSI = "geosr-{versi}";' not in sw:
+    if not re.search(rf'const VERSI = "geosr-{re.escape(versi)}-[0-9a-f]{{8}}";', sw):
         gagal.append(f"docs/sw.js: versi cache tidak sama dengan CITATION.cff ({versi})")
     inti = json.loads("[" + re.search(r"const INTI = \[(.*?)\];", sw, re.S).group(1) + "]")
     for u in inti:
