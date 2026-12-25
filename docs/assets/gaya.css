@@ -14,16 +14,16 @@
 /* ------------------------------------------------------------------ token */
 :root {
   /* kertas dan tinta */
-  --latar: #f1f2ec;          /* kertas lab */
-  --permukaan: #fbfbf8;
-  --permukaan-2: #e8eae1;
-  --garis: #d2d6ca;
-  --teks: #1c2427;           /* tinta gambar */
-  --teks-2: #515a5b;
+  --latar: #faf6ec;          /* kertas lab */
+  --permukaan: #ffffff;
+  --permukaan-2: #f1ead9;
+  --garis: #dfd5bd;
+  --teks: #16233d;           /* tinta gambar */
+  --teks-2: #505b74;
   /* aksen */
-  --aksen: #1d6a63;          /* lempung gley: tautan, tombol, fokus */
-  --aksen-tua: #14514b;
-  --aksen-lembut: #dbe9e4;
+  --aksen: #1d4e96;          /* lempung gley: tautan, tombol, fokus */
+  --aksen-tua: #143a73;
+  --aksen-lembut: #dce7f6;
   --laterit: #a3401f;        /* tanah laterit Jambi: angka hasil dan sorotan data */
   --laterit-lembut: #f3e2d9;
   /* warna lapisan tanah (ilustrasi dan penanda kelompok) */
@@ -45,9 +45,9 @@
   --galat: #a3261f;
   --galat-latar: #f8e0dc;
   /* kisi kertas milimeter */
-  --kisi-halus: rgba(29, 106, 99, .07);
-  --kisi-tebal: rgba(29, 106, 99, .14);
-  --bayangan-angkat: 0 1px 0 rgba(28, 36, 39, .04), 0 10px 24px -12px rgba(28, 36, 39, .28);
+  --kisi-halus: rgba(29, 78, 150, .07);
+  --kisi-tebal: rgba(29, 78, 150, .14);
+  --bayangan-angkat: 0 1px 0 rgba(22, 35, 61, .04), 0 10px 24px -12px rgba(22, 35, 61, .28);
   --radius: 8px;
   /* skala jarak: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 72 */
   --j-1: 4px; --j-2: 8px; --j-3: 12px; --j-4: 16px; --j-5: 24px; --j-6: 32px; --j-7: 48px; --j-8: 72px;
@@ -62,15 +62,15 @@
 /* Tema gelap: mengikuti sistem, kecuali pengguna memilih sendiri lewat tombol tema (atribut data-tema). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="terang"]) {
-    --latar: #10181a;
-    --permukaan: #162124;
-    --permukaan-2: #1e2c2f;
-    --garis: #2d3e41;
-    --teks: #e5e8e1;
-    --teks-2: #a2aca6;
-    --aksen: #62c7b8;
-    --aksen-tua: #8fdccf;
-    --aksen-lembut: #173a37;
+    --latar: #0c1526;
+    --permukaan: #13203a;
+    --permukaan-2: #1b2b4b;
+    --garis: #2d4068;
+    --teks: #f2eee3;
+    --teks-2: #aeb9cf;
+    --aksen: #86b4f2;
+    --aksen-tua: #b3d0f8;
+    --aksen-lembut: #1c3560;
     --laterit: #ee966b;
     --laterit-lembut: #3a2419;
     --pasir: #a68d4c;
@@ -89,24 +89,24 @@
     --peringatan-latar: #2f2610;
     --galat: #ff9a8c;
     --galat-latar: #3a1c18;
-    --kisi-halus: rgba(98, 199, 184, .05);
-    --kisi-tebal: rgba(98, 199, 184, .10);
+    --kisi-halus: rgba(134, 180, 242, .05);
+    --kisi-tebal: rgba(134, 180, 242, .10);
     --bayangan-angkat: 0 1px 0 rgba(0, 0, 0, .3), 0 14px 28px -14px rgba(0, 0, 0, .7);
     color-scheme: dark;
-    --tombol-utama-teks: #0b1716;
-    --tombol-utama-bayang: #2e7f74;
+    --tombol-utama-teks: #0a1426;
+    --tombol-utama-bayang: #3d68a8;
   }
 }
 :root[data-tema="gelap"] {
-  --latar: #10181a;
-  --permukaan: #162124;
-  --permukaan-2: #1e2c2f;
-  --garis: #2d3e41;
-  --teks: #e5e8e1;
-  --teks-2: #a2aca6;
-  --aksen: #62c7b8;
-  --aksen-tua: #8fdccf;
-  --aksen-lembut: #173a37;
+  --latar: #0c1526;
+  --permukaan: #13203a;
+  --permukaan-2: #1b2b4b;
+  --garis: #2d4068;
+  --teks: #f2eee3;
+  --teks-2: #aeb9cf;
+  --aksen: #86b4f2;
+  --aksen-tua: #b3d0f8;
+  --aksen-lembut: #1c3560;
   --laterit: #ee966b;
   --laterit-lembut: #3a2419;
   --pasir: #a68d4c;
@@ -125,12 +125,12 @@
   --peringatan-latar: #2f2610;
   --galat: #ff9a8c;
   --galat-latar: #3a1c18;
-  --kisi-halus: rgba(98, 199, 184, .05);
-  --kisi-tebal: rgba(98, 199, 184, .10);
+  --kisi-halus: rgba(134, 180, 242, .05);
+  --kisi-tebal: rgba(134, 180, 242, .10);
   --bayangan-angkat: 0 1px 0 rgba(0, 0, 0, .3), 0 14px 28px -14px rgba(0, 0, 0, .7);
   color-scheme: dark;
-  --tombol-utama-teks: #0b1716;
-  --tombol-utama-bayang: #2e7f74;
+  --tombol-utama-teks: #0a1426;
+  --tombol-utama-bayang: #3d68a8;
 }
 
 /* ------------------------------------------------------------------ dasar */
@@ -1640,7 +1640,7 @@ dialog.palet::backdrop { background: color-mix(in srgb, var(--teks) 30%, transpa
  * (cahaya dari kiri atas, kedalaman tanah, kaca di atas kanvas), bukan hiasan acak. Lihat DESIGN.md. */
 :root {
   --cahaya-atas: rgba(255, 255, 255, .7);
-  --bayang-dalam: 0 1px 2px rgba(28, 36, 39, .06), 0 18px 40px -26px rgba(28, 36, 39, .45);
+  --bayang-dalam: 0 1px 2px rgba(22, 35, 61, .06), 0 18px 40px -26px rgba(22, 35, 61, .45);
   --kaca: color-mix(in srgb, var(--permukaan) 78%, transparent);
 }
 @media (prefers-color-scheme: dark) {
@@ -1687,7 +1687,7 @@ dialog.palet::backdrop { background: color-mix(in srgb, var(--teks) 30%, transpa
 /* ---------------------------------------------------------------- Cahaya di seluruh situs (Nov 2026)
  * Satu sumber cahaya di kiri atas untuk semua elemen: tombol seperti tuts timbul, isian cekung, kartu
  * bercahaya dari atas, pita dan kotak warna seperti silinder inti bor, sketsa dan ikon timbul. */
-:root { --kilap: rgba(255, 255, 255, .55); --kilap-tipis: rgba(255, 255, 255, .35); --cekung: rgba(28, 36, 39, .08); }
+:root { --kilap: rgba(255, 255, 255, .55); --kilap-tipis: rgba(255, 255, 255, .35); --cekung: rgba(22, 35, 61, .08); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="terang"]) { --kilap: rgba(255, 255, 255, .07); --kilap-tipis: rgba(255, 255, 255, .04); --cekung: rgba(0, 0, 0, .35); }
 }
