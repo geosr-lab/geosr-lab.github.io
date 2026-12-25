@@ -1889,3 +1889,10 @@ a.kartu::before, .kolom-inti a::before, .inti-bor a::before, .daftar-uji a::befo
 .ajak-bintang .tautan-kecil { background: none; border: 0; padding: 4px 2px; font: inherit; font-size: 13.5px; color: var(--teks-2); text-decoration: underline; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .ajak-bintang { animation: none; } }
 .kaki-etiket .bintang svg { width: 13px; height: 13px; fill: currentColor; vertical-align: -1px; margin-right: 3px; }
+
+/* sasaran sentuh di HP: paling kecil 44 px (label blok 3D tetap kecil karena ada tombol lapisan yang sama di bawahnya) */
+@media (max-width: 760px) {
+  .wadah input:not([type="checkbox"], [type="radio"], [type="range"]), .wadah select { min-height: 44px; }
+  .wadah input:is([type="checkbox"], [type="radio"]) { width: 24px; height: 24px; }
+  .lompat a { min-height: 44px; display: inline-flex; align-items: center; }
+}
