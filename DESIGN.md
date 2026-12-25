@@ -12,13 +12,13 @@ Token di `:root`. Tema gelap ditulis dua kali: di `@media (prefers-color-scheme:
 
 | Token | Terang | Gelap | Peran |
 |---|---|---|---|
-| `--latar` | `#f1f2ec` | `#10181a` | Kertas lab, latar halaman |
+| `--latar` | `#faf6ec` | `#10181a` | Kertas lab, latar halaman |
 | `--permukaan` | `#fbfbf8` | `#162124` | Kartu, tabel, isian |
 | `--permukaan-2` | `#e8eae1` | `#1e2c2f` | Permukaan kedua |
 | `--garis` | `#d2d6ca` | `#2d3e41` | Garis tipis, batas kartu |
 | `--teks` | `#1c2427` | `#e5e8e1` | Tinta utama |
 | `--teks-2` | `#515a5b` | `#a2aca6` | Keterangan, label |
-| `--aksen` | `#1d6a63` | `#62c7b8` | Lempung gley: tautan, tombol utama, fokus |
+| `--aksen` | `#1d4e96` | `#62c7b8` | Lempung gley: tautan, tombol utama, fokus |
 | `--laterit` | `#a3401f` | `#ee966b` | Tanah laterit: angka hasil dan sorotan data |
 | `--lapis-1` … `--lapis-6` | lanau, lempung, laterit, pasir, lempung kaku, gambut | versi gelap | Warna enam kelompok uji (pita kartu, chip, ikon) |
 | `--sukses`, `--peringatan`, `--galat` | | | Status; peringatan kuning = cek kewajaran, bukan ketentuan standar |
@@ -112,3 +112,8 @@ Ciri template yang tidak dipakai:
 2. Browser 390 px dan 1280 px, terang dan gelap: tanpa gulir horizontal, 0 `.katex-error`, 0 galat konsol.
 3. Fokus papan ketik terlihat; tombol dan isian punya label.
 4. Naikkan `version` di `CITATION.cff` bila aset berubah (versi cache service worker), tulis entri `CHANGELOG.md`.
+
+## Palet keluarga (25 Des 2026)
+
+Warna dasar mengikuti semua web Defsa: krem, biru tua, dan kuning. Menu paling atas (`docs/assets/menu-defsa.js`) disalin dari repo
+defsa-pusat (`keluarga/sebar.py`), jangan diedit di sini. Warna lapisan tanah dan angka hasil tetap.
