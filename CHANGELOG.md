@@ -10,6 +10,8 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - Penghitung kunjungan dengan GoatCounter (`docs/assets/kunjungan.js`), dinyalakan dengan mengisi `goatcounter` di `konten/situs.json`. Tanpa cookie dan tanpa skrip pihak luar: hanya alamat halaman (tanpa kueri dan `#`), judul, halaman asal, dan ukuran layar yang dikirim; browser dengan Do Not Track tidak dihitung. Halaman kredit menjelaskan data yang dikirim.
 
 ### Diubah
+- Semua adegan 3D (`adegan3d.js`): pantulan lingkungan dari studio buatan sendiri sehingga logam dan kaca tampak nyata, lantai memudar ke tepi tanpa garis cakrawala, dan tema gelap lebih terang. Tanpa berkas unduhan baru.
+- Setiap halaman punya `link rel="canonical"`.
 - Menu paling atas dan palet (biru tua, krem, kuning) sama dengan web lain milik pembuat; warna lapisan tanah tetap. Isian dan tautan lompat di HP paling kecil 44 px.
 - Versi cache memakai sidik isi CSS dan JS, jadi pengunjung lama langsung mendapat tampilan baru. Versi di `CITATION.cff` kembali 1.0.0 (rilis terakhir).
 
