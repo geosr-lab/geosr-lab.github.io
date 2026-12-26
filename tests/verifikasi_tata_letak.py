@@ -16,6 +16,7 @@ Jalankan dari akar repo:  python3 tests/verifikasi_tata_letak.py
 """
 import functools
 import http.server
+import os
 import sys
 import threading
 from pathlib import Path
@@ -104,7 +105,9 @@ def daftar_halaman():
         if 'http-equiv="refresh"' in teks:
             continue
         hasil.append(berkas.relative_to(DOCS).as_posix())
-    return hasil
+    # BAGIAN=1/4 menguji seperempat halaman saja, supaya beberapa proses bisa berjalan bersamaan
+    i, n = (int(x) for x in os.environ.get("BAGIAN", "1/1").split("/"))
+    return hasil[i - 1::n]
 
 
 class Senyap(http.server.SimpleHTTPRequestHandler):

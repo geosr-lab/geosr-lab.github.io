@@ -102,6 +102,7 @@ HALAMAN = """<!doctype html>
   <meta property="og:title" content="{judul} · GeoSR">
   <meta property="og:description" content="{deskripsi}">
   <meta property="og:url" content="{situs}kalkulator/{id}.html">
+  <link rel="canonical" href="{situs}kalkulator/{id}.html">
   <meta property="og:image" content="{situs}assets/pratinjau.png">
   <meta property="og:locale" content="id_ID">
   <meta name="twitter:card" content="summary_large_image">

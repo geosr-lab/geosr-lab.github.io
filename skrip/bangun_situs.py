@@ -287,6 +287,7 @@ def kepala(judul, ringkasan, awalan, url, tambahan="", bahasa="id"):
   <meta property="og:title" content="{j} · {NAMA}">
   <meta property="og:description" content="{r}">
   <meta property="og:url" content="{SITUS}{url}">
+  <link rel="canonical" href="{SITUS}{url}">
   <meta property="og:image" content="{SITUS}assets/pratinjau.png">
   <meta property="og:locale" content="{"en_US" if bahasa == "en" else "id_ID"}">
   <meta name="twitter:card" content="summary_large_image">

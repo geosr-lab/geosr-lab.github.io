@@ -6,7 +6,8 @@
  * Adegan3D.buat(wadah, opsi) membuat renderer WebGL dengan:
  *   - cahaya langit (hemisphere) + matahari dari kiri atas dengan bayangan lembut (PCFSoft) + cahaya isi dingin;
  *   - tone mapping ACES dan sRGB (color grading yang sama di semua adegan), kabut tipis warna latar;
- *   - lantai bundar penerima bayangan dengan kisi milimeter samar;
+ *   - pantulan lingkungan dari studio buatan sendiri (langit, panel cahaya) supaya logam dan kaca tampak nyata;
+ *   - lantai penerima bayangan dengan kisi milimeter samar yang memudar ke tepi, tanpa garis cakrawala;
  *   - kamera orbit dengan redaman, sudut tegak dibatasi supaya bentuk tidak pernah terlihat dari bawah atau
  *     terbalik, putar otomatis pelan saat dibiarkan (mati bila prefers-reduced-motion);
  *   - warna mengikuti token CSS dan tema (terang/gelap); berhenti menggambar saat tab tersembunyi atau di luar layar.
@@ -74,6 +75,39 @@
     return t;
   }
 
+  // Lingkungan untuk pantulan: kubah bergradasi dan tiga panel cahaya, digambar di kode (tanpa berkas HDR).
+  function lingkungan(renderer, gelap) {
+    var s = new THREE.Scene(), buang = [];
+    function tambah(geo, bahan) { var m = new THREE.Mesh(geo, bahan); buang.push(geo, bahan); s.add(m); return m; }
+    var kubah = new THREE.SphereGeometry(50, 32, 16), pos = kubah.attributes.position, w = new Float32Array(pos.count * 3);
+    var atas = new THREE.Color(gelap ? 0x34465c : 0x9fb0c2), tengah = new THREE.Color(gelap ? 0x1a2636 : 0xa39c8e), bawah = new THREE.Color(gelap ? 0x0b1119 : 0x39352e), c = new THREE.Color();
+    for (var i = 0; i < pos.count; i++) {
+      var y = pos.getY(i) / 50;
+      if (y > 0) c.copy(tengah).lerp(atas, Math.sqrt(y)); else c.copy(tengah).lerp(bawah, Math.min(1, -y * 3));
+      c.toArray(w, i * 3);
+    }
+    kubah.setAttribute('color', new THREE.BufferAttribute(w, 3));
+    tambah(kubah, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }));
+    [[-24, 26, 18, 22, 14, 7, 0xfff0da], [30, 12, -8, 8, 26, 2.6, 0xcfe4ff], [4, 34, -20, 26, 8, 3.2, 0xffffff]].forEach(function (k) {
+      var m = tambah(new THREE.PlaneGeometry(k[3], k[4]), new THREE.MeshBasicMaterial({ color: new THREE.Color(k[6]).multiplyScalar(k[5] * (gelap ? 0.7 : 0.6)), side: THREE.DoubleSide }));
+      m.position.set(k[0], k[1], k[2]); m.lookAt(0, 0, 0);
+    });
+    var pm = new THREE.PMREMGenerator(renderer), hasil = pm.fromScene(s, 0.03);
+    pm.dispose(); buang.forEach(function (b) { b.dispose(); });
+    return hasil;
+  }
+
+  // Cakram lantai dengan kebeningan per titik: penuh di tengah, hilang di tepi.
+  function geometriLantai(r) {
+    var g = new THREE.RingGeometry(0.001, r, 72, 24), p = g.attributes.position, w = new Float32Array(p.count * 4);
+    for (var i = 0; i < p.count; i++) {
+      var t = Math.min(1, Math.max(0, (Math.hypot(p.getX(i), p.getY(i)) / r - 0.3) / 0.65));
+      w[i * 4] = w[i * 4 + 1] = w[i * 4 + 2] = 1; w[i * 4 + 3] = 1 - t * t * (3 - 2 * t);
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(w, 4));
+    return g;
+  }
+
   function buat(wadah, opsi) {
     opsi = opsi || {};
     if (!THREE || !THREE.OrbitControls) return null;
@@ -124,26 +158,32 @@
     isi.position.set(u, u * 0.5, -u);
     scene.add(isi);
 
-    var lantaiBahan = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0 });
-    var lantai = new THREE.Mesh(new THREE.CircleGeometry(u * 2.6, 72), lantaiBahan);
+    var lantaiBahan = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0, vertexColors: true, transparent: true, depthWrite: false, envMapIntensity: 0.35 });
+    var lantai = new THREE.Mesh(geometriLantai(u * 2.6), lantaiBahan);
+    lantai.renderOrder = -1;
     lantai.rotation.x = -Math.PI / 2; lantai.position.y = opsi.lantai || 0; lantai.receiveShadow = true;
     scene.add(lantai);
 
-    var warna = {};
+    var warna = {}, pantulan = null, pantulanGelap = null;
     function terapkanTema() {
       var gelap = apakahGelap();
+      if (pantulanGelap !== gelap) {
+        if (pantulan) pantulan.dispose();
+        pantulan = lingkungan(renderer, gelap); pantulanGelap = gelap;
+        scene.environment = pantulan.texture;
+      }
       ['latar', 'permukaan', 'permukaan-2', 'teks', 'teks-2', 'aksen', 'laterit', 'garis', 'lapis-1', 'lapis-2', 'lapis-3', 'lapis-4', 'lapis-5', 'lapis-6'].forEach(function (n) { warna[n] = tokenWarna(n); });
       warna.gelap = gelap;
       var latar = warna.latar;
       scene.fog = new THREE.Fog(warnaThree(latar), u * 2.2, u * 5.5);
-      lantaiBahan.color.copy(warnaThree(gelap ? [latar[0] + 8, latar[1] + 10, latar[2] + 10] : warna.permukaan));
+      lantaiBahan.color.copy(warnaThree(gelap ? warna.permukaan.map(function (x) { return Math.min(255, x * 1.5 + 6); }) : warna.permukaan));
       var a = warna.aksen;
       lantaiBahan.map = teksturKisi({ tebal: 'rgba(' + a.join(',') + ',' + (gelap ? 0.28 : 0.2) + ')', halus: 'rgba(' + a.join(',') + ',' + (gelap ? 0.12 : 0.08) + ')' });
       lantaiBahan.map.repeat.set(u / 9, u / 9);
       lantaiBahan.needsUpdate = true;
-      langit.intensity = gelap ? 0.5 : 0.75;
+      langit.intensity = gelap ? 0.45 : 0.35;
       langit.groundColor.copy(warnaThree(gelap ? [20, 28, 30] : [90, 98, 104]));
-      matahari.intensity = gelap ? 0.75 : 1.05;
+      matahari.intensity = gelap ? 1.15 : 1.05;
       matahari.color.copy(gelap ? new THREE.Color(0xd6e6ff) : new THREE.Color(0xfff1dd));
       if (opsi.padaTema) opsi.padaTema(warna);
       gambar();
@@ -153,7 +193,7 @@
     function bahan(jenis, warnaDasar, lain) {
       var c = Array.isArray(warnaDasar) ? warnaThree(warnaDasar) : new THREE.Color(warnaDasar);
       var o = { color: c };
-      if (jenis === 'logam') Object.assign(o, { metalness: 0.55, roughness: 0.32 });
+      if (jenis === 'logam') Object.assign(o, { metalness: 0.8, roughness: 0.3 });
       else if (jenis === 'kaca') Object.assign(o, { metalness: 0.1, roughness: 0.08, transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide });
       else if (jenis === 'tanah') Object.assign(o, { metalness: 0, roughness: 0.95, map: teksturTanah(lain && lain.tekstur) });
       else Object.assign(o, { metalness: 0.05, roughness: 0.55 });
